@@ -3,7 +3,7 @@ meta
     title: "MTB Trailmap (MTB Difficulty, uphill difficulty, path width, visibility and surface)";
     icon: "presets/sport/cycling.svg";
     description: "Easily visualize MTB trail difficulty, uphill difficulty, trail width, visibility, and surface type with color-coded indicators and Text labels. Inspired by Trailmap.fi, this style ensures your edits are accurately reflected, providing clear and detailed trail information for mountain biking. Includes toggle options allow you to choose which trail attributes are displayed on the map layer. Designed to work seamlessly with JOSM's default styles, such as JOSM Standard and Potlatch 2.";
-    version: "1.2.2_2025-05-07";
+    version: "1.2.3_2026-11-28";
     author: "Tommi Contursi";
     link: "https://github.com/TommiContursi/MTB-TrailMap-JOSM-Style";
     min-josm-version: 7110;
@@ -152,15 +152,15 @@ node:connection {
 
 /*Gates and barriers*/
 node { text-anchor-horizontal: center; text-anchor-vertical: below; }
-node[barrier=gate], node[highway=gate] {icon-width:"25"; icon-image: "presets/barrier/gate.svg"; text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20;}
-node[barrier=lift_gate] {icon-width:"25";icon-image: "presets/barrier/lift_gate.svg"; text-offset:0;  text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
-node[barrier=kissing_gate] {icon-width:"25";  icon-image: "presets/barrier/kissing_gate.svg"; text-offset:0;  text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
-node[barrier=cycle_barrier] {icon-width:"25"; icon-image: "presets/barrier/cycle_barrier.svg"; text-offset:0;  text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
-node[barrier=log] {icon-width:"25"; icon-image: "presets/barrier/log.svg"; text-offset:0;  text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
-node[obstacle=fallen_tree] {icon-width:"25"; icon-image: "presets/barrier/log.svg"; text-offset:0;  text: "obstacle"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
-node[noexit=yes] {icon-width:"25"; icon-image: "presets/vehicle/restriction/dead_end.svg";z-index: 20; }
-node[/^fixme/] {icon-width:"25"; icon-image: "presets/misc/fixme.svg"; text-offset:0; text: "fixme"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1;  z-index: 20; }
-node[fixme=continue] {icon-width:"25"; icon-image: "presets/misc/danger.svg"; z-index: 20; }
+node[barrier=gate], node[highway=gate] {icon-width:25; icon-image: "presets/barrier/gate.svg"; text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20;}
+node[barrier=lift_gate] {icon-width:25;icon-image: "presets/barrier/lift_gate.svg"; text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
+node[barrier=kissing_gate] {icon-width:25;  icon-image: "presets/barrier/kissing_gate.svg"; text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
+node[barrier=cycle_barrier] {icon-width:25; icon-image: "presets/barrier/cycle_barrier.svg"; text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
+node[barrier=log] {icon-width:25; icon-image: "presets/barrier/log.svg"; text: "barrier"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
+node[obstacle=fallen_tree] {icon-width:25; icon-image: "presets/barrier/log.svg"; text: "obstacle"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1; z-index: 20; }
+node[noexit=yes] {icon-width:25; icon-image: "presets/vehicle/restriction/dead_end.svg";z-index: 20; }
+node[/^fixme/] {icon-width:25; icon-image: "presets/misc/fixme.svg"; text: "fixme"; text-offset:0; font-size: 10; text-halo-color: white; text-halo-radius: 1;  z-index: 20; }
+node[fixme=continue] {icon-width:25; icon-image: "presets/misc/danger.svg"; z-index: 20; }
 
 /* Basic highway styles for cycleway, track, and path */
 way[highway=~/track|path/] {
@@ -186,21 +186,19 @@ way[highway=footway] {
     dashes: 5, 5;
 }
 
+/* Parse decimal metres once; keep unknown units and invalid values at fallback widths. */
+way[width] {
+    _trail_width: get(regexp_match("^ *([0-9]*[.]?[0-9]+) *(m)? *$", tag("width")), 1);
+}
+
 /* Width based on track width */
 way[highway=~/track|path/][width] {
     width: eval(
-        tag("width") < 0.6 ? 2 :
-        tag("width") < 0.9 ? 2 :
-        tag("width") < 1.8 ? 3 :
-        tag("width") > 1.8 ? 4 : 2
-
+        prop("_trail_width", "default") < 0.9 ? 2 :
+        prop("_trail_width", "default") < 1.8 ? 3 :
+        prop("_trail_width", "default") >= 1.8 ? 4 : 2
     );
-    casing-width: eval(
-        tag("width") < 0.6 ? 2 :
-        tag("width") < 0.9 ? 2 :
-        tag("width") < 1.8 ? 3 :
-        tag("width") > 1.8 ? 4 : 2
-    );
+    casing-width: prop("width");
 }
 
 /* Visibility based styles */
@@ -326,19 +324,24 @@ relation[type=route][route=~/bicycle|mtb/][network=lcn] > way::relation_underlay
     linecap: none;
 }
 
+/* Match the whole value so malformed tags such as 10 or 2foo stay unknown. */
+way[mtb:scale] {
+    _mtb_scale: get(regexp_match("^([0-6])[-+]?$", tag("mtb:scale")), 1);
+}
+
 /* Show mtb:scale as text */
 way|z18-[mtb:scale][setting("mtb_scale_text_display")]::mtbscale_layer {
     font-family: Arial;
     text: concat("S", tag("mtb:scale"));
     text-color: eval(
         tag("mtb:scale") == "0-" ? "#50d6eb" :
-        tag("mtb:scale") == "0" ? "#75e009" :
-        tag("mtb:scale") == "1" ? "#e3e800" :
-        tag("mtb:scale") == "2" ? "#feb13e" :
-        tag("mtb:scale") == "3" ? "#ff4454" :
-        tag("mtb:scale") == "4" ? "#f20bab" :
-        tag("mtb:scale") == "5" ? "#bf1cf5" :
-        tag("mtb:scale") == "6" ? "#8100ac" : "#ffffff"
+        prop("_mtb_scale", "default") == "0" ? "#75e009" :
+        prop("_mtb_scale", "default") == "1" ? "#e3e800" :
+        prop("_mtb_scale", "default") == "2" ? "#feb13e" :
+        prop("_mtb_scale", "default") == "3" ? "#ff4454" :
+        prop("_mtb_scale", "default") == "4" ? "#f20bab" :
+        prop("_mtb_scale", "default") == "5" ? "#bf1cf5" :
+        prop("_mtb_scale", "default") == "6" ? "#8100ac" : "#ffffff"
     );
     font-size: 10;
     font-weight: bold;
@@ -380,10 +383,9 @@ way[highway=~/track|path/][surface][setting("surface_display")]::path_surface {
         tag("surface") == "rock" ? "#808080" : "#000000"
     );
     width: eval(
-        tag("width") < 0.6 ? 2 :
-        tag("width") < 0.9 ? 2 :
-        tag("width") < 1.8 ? 3 :
-        tag("width") > 1.8 ? 4 : 2
+        prop("_trail_width", "default") < 0.9 ? 2 :
+        prop("_trail_width", "default") < 1.8 ? 3 :
+        prop("_trail_width", "default") >= 1.8 ? 4 : 2
     );
     dashes: 3, 3;
     offset: -5;
@@ -428,47 +430,38 @@ way|z18-[highway=~/track|path/][surface][setting("surface_display_text")]::surfa
     font-family: Arial;
     font-weight: bold;
     text-position: line;
-    text-offset: -10;
+    text-offset: -12;
     z-index: 3;
     text-halo-color: #ffffff;
     text-halo-radius: 1;
 }
 way|z19-[highway=~/track|path/][surface][setting("surface_display_text")]::surface_text {
     font-size: 11;
-    text-offset: -12;
+    text-offset: -15;
 }
 way|z20-[highway=~/track|path/][surface][setting("surface_display_text")]::surface_text {
     font-size: 13;
-    text-offset: -14;
+    text-offset: -17;
 }
 
 /* Show mtb:scale as colors on the path */
 way[mtb:scale][setting("mtb_scale_display")] {
     casing-color: eval(
         tag("mtb:scale") == "0-" ? "#10c5a1" :
-        tag("mtb:scale") == "0" ? "#75df08" :
-        tag("mtb:scale") == "1" ? "#d8dc00" :
-        tag("mtb:scale") == "2" ? "#feb13e" :
-        tag("mtb:scale") == "3" ? "#ff4355" :
-        tag("mtb:scale") == "4" ? "#e410dd" :
-        tag("mtb:scale") == "5" ? "#9600c8" :
-        tag("mtb:scale") == "6" ? "#8101ad" : "#ffffff"
+        prop("_mtb_scale", "default") == "0" ? "#75df08" :
+        prop("_mtb_scale", "default") == "1" ? "#d8dc00" :
+        prop("_mtb_scale", "default") == "2" ? "#feb13e" :
+        prop("_mtb_scale", "default") == "3" ? "#ff4355" :
+        prop("_mtb_scale", "default") == "4" ? "#e410dd" :
+        prop("_mtb_scale", "default") == "5" ? "#9600c8" :
+        prop("_mtb_scale", "default") == "6" ? "#8101ad" : "#ffffff"
     );
-    dashes-background-color: eval(
-        tag("mtb:scale") == "0-" ? "#10c5a1" :
-        tag("mtb:scale") == "0" ? "#75df08" :
-        tag("mtb:scale") == "1" ? "#d8dc00" :
-        tag("mtb:scale") == "2" ? "#feb13e" :
-        tag("mtb:scale") == "3" ? "#ff4355" :
-        tag("mtb:scale") == "4" ? "#e410dd" :
-        tag("mtb:scale") == "5" ? "#9600c8" :
-        tag("mtb:scale") == "6" ? "#8101ad" : "#ffffff"
-    );
+    dashes-background-color: prop("casing-color");
 
 }
 
 /* Text display for mtb:scale:uphill */
-way|z18-[mtb:scale][mtb:scale:uphill][setting("mtb_uphill_display_text")]::uphill_difficulty {
+way|z18-[mtb:scale:uphill][setting("mtb_uphill_display_text")]::uphill_difficulty {
     text: concat("↑ S", tag("mtb:scale:uphill"));
     text-color: eval(
         tag("mtb:scale:uphill") == "0" ? "#75df08" :
@@ -486,13 +479,13 @@ way|z18-[mtb:scale][mtb:scale:uphill][setting("mtb_uphill_display_text")]::uphil
     text-halo-color: black;
     text-halo-radius: 1;
 }
-way|z19-[mtb:scale][mtb:scale:uphill][setting("mtb_uphill_display_text")]::uphill_difficulty {
+way|z19-[mtb:scale:uphill][setting("mtb_uphill_display_text")]::uphill_difficulty {
     font-size: 12;
-    text-offset: 14;
-}
-way|z20-[mtb:scale][mtb:scale:uphill][setting("mtb_uphill_display_text")]::uphill_difficulty {
-    font-size: 14;
     text-offset: 16;
+}
+way|z20-[mtb:scale:uphill][setting("mtb_uphill_display_text")]::uphill_difficulty {
+    font-size: 14;
+    text-offset: 18;
 }
 
 /* Show mtb:scale:uphill as colors on the path */
@@ -506,16 +499,16 @@ way[mtb:scale:uphill][setting("mtb_uphill_display")]::uphill_difficulty {
     tag("mtb:scale:uphill") == "5" ? "#5b0d7a" : "#999999"
 );
     width: eval(
-        tag("width") < 0.6 ? 4 :
-        tag("width") < 0.9 ? 5 :
-        tag("width") < 1.8 ? 6 :
-        tag("width") > 1.8 ? 7 : 5
+        prop("_trail_width", "default") < 0.6 ? 4 :
+        prop("_trail_width", "default") < 0.9 ? 5 :
+        prop("_trail_width", "default") < 1.8 ? 6 :
+        prop("_trail_width", "default") >= 1.8 ? 7 : 5
     );
     offset: eval(
-        tag("width") < 0.6 ? 4 :
-        tag("width") < 0.9 ? 6 :
-        tag("width") < 1.8 ? 8 :
-        tag("width") > 1.8 ? 10 : 6
+        prop("_trail_width", "default") < 0.6 ? 4 :
+        prop("_trail_width", "default") < 0.9 ? 6 :
+        prop("_trail_width", "default") < 1.8 ? 8 :
+        prop("_trail_width", "default") >= 1.8 ? 10 : 6
     );
     /*
     opacity: eval(
@@ -563,7 +556,7 @@ way|z18-[trail_visibility][setting("trail_visibility_text_display")]::trail_visi
     font-size: 10;
     font-family: Arial;
     font-weight: bold;
-    text-offset: 16;
+    text-offset: 26;
     text-position: line;
     z-index: 3;
     text-halo-color: #ffffff;
@@ -571,11 +564,11 @@ way|z18-[trail_visibility][setting("trail_visibility_text_display")]::trail_visi
 }
 way|z19-[trail_visibility][setting("trail_visibility_text_display")]::trail_visibility_text {
     font-size: 11;
-    text-offset: 18;
+    text-offset: 32;
 }
 way|z20-[trail_visibility][setting("trail_visibility_text_display")]::trail_visibility_text {
     font-size: 13;
-    text-offset: 20;
+    text-offset: 36;
 }
 
 /* Text display for smoothness */
@@ -585,7 +578,7 @@ way|z18-[smoothness][setting("smoothness_text_display")]::smoothness_text {
     font-size: 10;
     font-family: Arial;
     font-weight: bold;
-    text-offset: 18;
+    text-offset: 40;
     text-position: line;
     z-index: 3;
     text-halo-color: #ffffff;
@@ -593,21 +586,21 @@ way|z18-[smoothness][setting("smoothness_text_display")]::smoothness_text {
 }
 way|z19-[smoothness][setting("smoothness_text_display")]::smoothness_text {
     font-size: 11;
-    text-offset: 18;
+    text-offset: 47;
 }
 way|z20-[smoothness][setting("smoothness_text_display")]::smoothness_text {
     font-size: 13;
-    text-offset: 20;
+    text-offset: 53;
 }
 
 /* Text display for width */
 way|z18-[width][setting("width_text_display")]::width_text {
-    text: concat(tag("width"), " m");
+    text: eval(is_prop_set("_trail_width", "default") ? concat(prop("_trail_width", "default"), " m") : tag("width"));
     text-color: #000000;
     font-size: 10;
     font-family: Arial;
     font-weight: bold;
-    text-offset: 20;
+    text-offset: -26;
     text-position: line;
     z-index: 3;
     text-halo-color: #ffffff;
@@ -615,11 +608,11 @@ way|z18-[width][setting("width_text_display")]::width_text {
 }
 way|z19-[width][setting("width_text_display")]::width_text {
     font-size: 11;
-    text-offset: 18;
+    text-offset: -30;
 }
 way|z20-[width][setting("width_text_display")]::width_text {
     font-size: 13;
-    text-offset: 20;
+    text-offset: -34;
 }
 
 /* Show trail_visibility as colors on the path */
@@ -650,52 +643,52 @@ way[highway=~/track|path/][smoothness][setting("smoothness_display")] {
     );
 }
 
-/* Indicates no bicycle access or restricted access (no, private, permissive) for tracks and paths */
+/* Bicycle-specific access takes precedence over general access. */
 way[highway=~/track|path/][bicycle=permissive]::core_access,
-way[highway=~/track|path/][access=permissive]::core_access {
+way[highway=~/track|path/][access=permissive][!bicycle]::core_access {
     z-index: -1;
     width: eval(
-        tag("width") < 0.6 ? 10 :
-        tag("width") < 0.9 ? 12 :
-        tag("width") > 1.8 ? 14 : 12
+        prop("_trail_width", "default") < 0.6 ? 10 :
+        prop("_trail_width", "default") < 0.9 ? 12 :
+        prop("_trail_width", "default") >= 1.8 ? 14 : 12
     );
     color: #ff0000;
     dashes: 2, 15;
 }
 way[highway=~/track|path/][bicycle=no]::core_access,
 way[highway=~/track|path/][bicycle=private]::core_access,
-way[highway=~/track|path/][access=no]::core_access,
-way[highway=~/track|path/][access=private]::core_access {
+way[highway=~/track|path/][access=no][!bicycle]::core_access,
+way[highway=~/track|path/][access=private][!bicycle]::core_access {
     z-index: -1;
     width: eval(
-        tag("width") < 0.6 ? 10 :
-        tag("width") < 0.9 ? 12 :
-        tag("width") > 1.8 ? 14 : 12
+        prop("_trail_width", "default") < 0.6 ? 10 :
+        prop("_trail_width", "default") < 0.9 ? 12 :
+        prop("_trail_width", "default") >= 1.8 ? 14 : 12
     );
     color: #ff0000;
     dashes: 4, 4;
 }
 
 /* Obstacles based styles */
-way[highway=~/track|path/][obstacle=vegetation]::core_access {
+way[highway=~/track|path/][obstacle=vegetation]::obstacles {
     z-index: -1;
     color: #008300;
     dashes: 3, 7;
     offset: 8;
     width: eval(
-        tag("width") < 0.6 ? 4 :
-        tag("width") < 0.9 ? 6 :
-        tag("width") > 1.8 ? 9 : 6
+        prop("_trail_width", "default") < 0.6 ? 4 :
+        prop("_trail_width", "default") < 0.9 ? 6 :
+        prop("_trail_width", "default") >= 1.8 ? 9 : 6
     );
 }
-way[highway=~/track|path/][obstacle=mud]::core_access {
+way[highway=~/track|path/][obstacle=mud]::obstacles {
     z-index: -1;
     color: #0071ff;
     dashes: 3, 7;
     offset: 8;
     width: eval(
-        tag("width") < 0.6 ? 4 :
-        tag("width") < 0.9 ? 6 :
-        tag("width") > 1.8 ? 9 : 6
+        prop("_trail_width", "default") < 0.6 ? 4 :
+        prop("_trail_width", "default") < 0.9 ? 6 :
+        prop("_trail_width", "default") >= 1.8 ? 9 : 6
     );
 }

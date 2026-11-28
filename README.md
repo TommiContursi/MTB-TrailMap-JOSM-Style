@@ -28,16 +28,17 @@ For installation instructions, see the [Installation Guide](#installation).
 
 ---
 
-## Latest Changes (v1.2.1 – 2025-05-05)
+## Latest Changes (v1.2.3 – 2026-11-28)
 
-- Grouped toggle settings for better organization in JOSM UI
-- New support for `smoothness=` and `width=` tag rendering
-- Text labels now available for `trail_visibility=`
-- Improved font sizes, offsets, and overall label layout
-- Renamed and clarified setting labels for better usability
-- Default setting states updated to reduce clutter on first use
+- Recognize `mtb:scale` qualifiers such as `0+`, `1-` and `2+`, preserving the existing special colour for `0-`. Malformed values such as `10` remain unknown.
+- Include exactly `width=1.8` in the wide category on every line. Accept decimal metres with an optional `m` suffix and avoid duplicate units in width labels.
+- Respect bicycle-specific access over general `access` values, including permissive access.
+- Draw mud and vegetation on a separate layer so they cannot overwrite access restrictions.
+- Show uphill labels without requiring an additional `mtb:scale` tag and separate optional text labels at zoom 18 and above.
+- Remove duplicate barrier label offsets and use numeric icon widths.
+- Add [synthetic JOSM examples and an automated regression check](test/README.md).
 
-⚠️ **Tip:** For best results, activate only one main overlay (such as trail difficulty, surface, or visibility) at a time. Enabling multiple layers that use the same line coloring may result in visual overlap or conflicting styles. Text labels may also stack or become unreadable if too many are enabled at once.
+⚠️ **Tip:** Activate only one main line-colour overlay (difficulty, surface, visibility or smoothness) at a time. Text labels now use separate bands, but labels on nearby or curved ways can still overlap.
 
 📄 [See full changelogs and previous releases on the Releases page](https://github.com/TommiContursi/MTB-TrailMap-JOSM-Style/releases).
 
@@ -206,7 +207,7 @@ To access and modify these settings:
 > 
 > For example, `mtb:scale`, `surface`, `smoothness`, and `trail_visibility` all use the same line coloring. If you enable several at the same time, the colors may overwrite each other or create a misleading impression (e.g., it may look like you're seeing surface info when it's actually MTB difficulty).
 > 
-> Similarly, if you enable multiple text labels (such as , `surface`, `smoothness`, `trail_visibility`, and `width`) they may overlap and clutter the view, making it harder to read and interpret.
+> Text labels for difficulty, uphill difficulty, surface, width, visibility and smoothness use separate offsets at zoom 18 and above. Nearby ways and tight curves can still cause clutter.
 > 
 > **Recommendation:**  
 > Enable only one of the main line-based overlays (`mtb:scale`, `surface`, `trail_visibility`, or `smoothness`) at a time. Some combinations, like `mtb:scale` and `mtb:scale:uphill`, work well together since they use different lines.  
@@ -283,16 +284,19 @@ Paths with varying visibility are displayed with different dash patterns, opacit
 
 Paths are displayed with varying widths based on their `width` tag, including casing. More information can be found on the [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Key:width):
 
-- `width < 0.6`: Narrow paths displayed with a total width (including casing) of 6 pixels (2 pixels for the path, 2 pixels for the casing on each side).
-- `width < 0.9`: Slightly wider paths displayed with a total width (including casing) of 8 pixels (2 pixels for the path, 2 pixels for the casing on each side).
-- `width < 1.8`: Moderately wide paths displayed with a total width (including casing) of 12 pixels (3 pixels for the path, 4.5 pixels for the casing on each side).
-- `width > 1.8`: Wide paths displayed with a total width (including casing) of 14 pixels (4 pixels for the path, 5 pixels for the casing on each side).
+- `width < 0.9`: A 2-pixel line with 2-pixel casing on each side (6 pixels total).
+- `0.9 <= width < 1.8`: A 3-pixel line with 3-pixel casing on each side (9 pixels total).
+- `width >= 1.8`: A 4-pixel line with 4-pixel casing on each side (12 pixels total).
+
+Decimal metre values such as `1.8` and `1.8 m` use the same category. Missing or invalid values and unsupported units use the default width; labels preserve unrecognized values such as `1,8` or `1.8 ft` so they can be reviewed. Separate surface, uphill, access and obstacle lines also handle the `1.8` boundary consistently.
 
 ### Access Restrictions
 
 Paths with restricted access are displayed with red color and specific dash patterns. More information can be found on the [OpenStreetMap wiki](https://wiki.openstreetmap.org/wiki/Key:access):
 - `bicycle=no`, `bicycle=private`, `access=no`, `access=private`: No bicycle access or private access. Dash pattern `4, 4`.
 - `bicycle=permissive`, `access=permissive`: Permissive access, with some restrictions. Dash pattern `2, 15`.
+
+An explicit `bicycle` value takes precedence over general `access` on paths and tracks. For example, `access=no` with `bicycle=yes` has no generic red restriction, while `access=no` with `bicycle=permissive` has sparse permissive dashes. This overlay assigns patterns to `no`, `private` and `permissive`; other bicycle-specific values do not have a separate symbol. Mud and vegetation are drawn independently, so they can coexist with a red access indicator.
 
 ### Surface Information
 
