@@ -431,4 +431,225 @@
     <tag k="trail_visibility" v="good"/>
     <tag k="smoothness" v="bad"/>
   </way>
+  <!-- QA examples: columns 7-9, top to bottom. -->
+  <node id="-98" lat="0.000000" lon="0.036000"/>
+  <node id="-99" lat="0.000000" lon="0.040000"/>
+  <way id="-45">
+    <nd ref="-98"/><nd ref="-99"/>
+    <tag k="ref" v="Q01"/>
+    <tag k="highway" v="path"/>
+  </way>
+  <node id="-100" lat="-0.001500" lon="0.036000"/>
+  <node id="-101" lat="-0.001500" lon="0.040000"/>
+  <way id="-46">
+    <nd ref="-100"/><nd ref="-101"/>
+    <tag k="ref" v="Q02"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="1+"/>
+  </way>
+  <node id="-102" lat="-0.003000" lon="0.036000"/>
+  <node id="-103" lat="-0.003000" lon="0.040000"/>
+  <way id="-47">
+    <nd ref="-102"/><nd ref="-103"/>
+    <tag k="ref" v="Q03"/>
+    <tag k="highway" v="path"/>
+    <tag k="surface" v="dirt"/>
+  </way>
+  <node id="-104" lat="-0.004500" lon="0.036000"/>
+  <node id="-105" lat="-0.004500" lon="0.040000"/>
+  <way id="-48">
+    <nd ref="-104"/><nd ref="-105"/>
+    <tag k="ref" v="Q04"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="1+"/>
+    <tag k="surface" v="dirt"/>
+  </way>
+  <node id="-106" lat="-0.006000" lon="0.036000"/>
+  <node id="-107" lat="-0.006000" lon="0.040000"/>
+  <way id="-49">
+    <nd ref="-106"/><nd ref="-107"/>
+    <tag k="ref" v="Q05"/>
+    <tag k="highway" v="path"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-108" lat="-0.007500" lon="0.036000"/>
+  <node id="-109" lat="-0.007500" lon="0.040000"/>
+  <way id="-50">
+    <nd ref="-108"/><nd ref="-109"/>
+    <tag k="ref" v="Q06"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="1+"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-110" lat="-0.009000" lon="0.036000"/>
+  <node id="-111" lat="-0.009000" lon="0.040000"/>
+  <way id="-51">
+    <nd ref="-110"/><nd ref="-111"/>
+    <tag k="ref" v="Q07"/>
+    <tag k="highway" v="path"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-112" lat="-0.010500" lon="0.036000"/>
+  <node id="-113" lat="-0.010500" lon="0.040000"/>
+  <way id="-52">
+    <nd ref="-112"/><nd ref="-113"/>
+    <tag k="ref" v="Q08"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="1+"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-114" lat="0.000000" lon="0.042000"/>
+  <node id="-115" lat="0.000000" lon="0.046000"/>
+  <way id="-53">
+    <nd ref="-114"/><nd ref="-115"/>
+    <tag k="ref" v="Q09"/>
+    <tag k="highway" v="track"/>
+  </way>
+  <node id="-116" lat="-0.001500" lon="0.042000"/>
+  <node id="-117" lat="-0.001500" lon="0.046000"/>
+  <way id="-54">
+    <nd ref="-116"/><nd ref="-117"/>
+    <tag k="ref" v="Q10"/>
+    <tag k="highway" v="track"/>
+    <tag k="mtb:scale" v="1+"/>
+  </way>
+  <node id="-118" lat="-0.003000" lon="0.042000"/>
+  <node id="-119" lat="-0.003000" lon="0.046000"/>
+  <way id="-55">
+    <nd ref="-118"/><nd ref="-119"/>
+    <tag k="ref" v="Q11"/>
+    <tag k="highway" v="track"/>
+    <tag k="surface" v="dirt"/>
+  </way>
+  <node id="-120" lat="-0.004500" lon="0.042000"/>
+  <node id="-121" lat="-0.004500" lon="0.046000"/>
+  <way id="-56">
+    <nd ref="-120"/><nd ref="-121"/>
+    <tag k="ref" v="Q12"/>
+    <tag k="highway" v="track"/>
+    <tag k="mtb:scale" v="1+"/>
+    <tag k="surface" v="dirt"/>
+  </way>
+  <node id="-122" lat="-0.006000" lon="0.042000"/>
+  <node id="-123" lat="-0.006000" lon="0.046000"/>
+  <way id="-57">
+    <nd ref="-122"/><nd ref="-123"/>
+    <tag k="ref" v="Q13"/>
+    <tag k="highway" v="track"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-124" lat="-0.007500" lon="0.042000"/>
+  <node id="-125" lat="-0.007500" lon="0.046000"/>
+  <way id="-58">
+    <nd ref="-124"/><nd ref="-125"/>
+    <tag k="ref" v="Q14"/>
+    <tag k="highway" v="track"/>
+    <tag k="mtb:scale" v="1+"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-126" lat="-0.009000" lon="0.042000"/>
+  <node id="-127" lat="-0.009000" lon="0.046000"/>
+  <way id="-59">
+    <nd ref="-126"/><nd ref="-127"/>
+    <tag k="ref" v="Q15"/>
+    <tag k="highway" v="track"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-128" lat="-0.010500" lon="0.042000"/>
+  <node id="-129" lat="-0.010500" lon="0.046000"/>
+  <way id="-60">
+    <nd ref="-128"/><nd ref="-129"/>
+    <tag k="ref" v="Q16"/>
+    <tag k="highway" v="track"/>
+    <tag k="mtb:scale" v="1+"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <node id="-130" lat="0.000000" lon="0.048000"/>
+  <node id="-131" lat="0.000000" lon="0.052000"/>
+  <way id="-61">
+    <nd ref="-130"/><nd ref="-131"/>
+    <tag k="ref" v="Q17"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+    <tag k="fixme" v="Check trail alignment"/>
+  </way>
+  <node id="-132" lat="-0.001500" lon="0.048000"/>
+  <node id="-133" lat="-0.001500" lon="0.052000"/>
+  <way id="-62">
+    <nd ref="-132"/><nd ref="-133"/>
+    <tag k="ref" v="Q18"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+    <tag k="fixme:surface" v="Check after rain"/>
+  </way>
+  <node id="-134" lat="-0.003000" lon="0.048000"/>
+  <node id="-135" lat="-0.003000" lon="0.052000"/>
+  <way id="-63">
+    <nd ref="-134"/><nd ref="-135"/>
+    <tag k="ref" v="Q19"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+    <tag k="FIXME" v="Check trail difficulty"/>
+  </way>
+  <node id="-136" lat="-0.004500" lon="0.048000"/>
+  <node id="-137" lat="-0.004500" lon="0.052000"/>
+  <way id="-64">
+    <nd ref="-136"/><nd ref="-137"/>
+    <tag k="ref" v="Q20"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="1"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="width" v="1.8 m"/>
+    <tag k="smoothness" v="good"/>
+    <tag k="mtb:scale:uphill" v="2"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="obstacle" v="mud"/>
+    <tag k="fixme" v="Survey visibility"/>
+  </way>
+  <node id="-138" lat="-0.006000" lon="0.048000"/>
+  <node id="-139" lat="-0.006000" lon="0.052000"/>
+  <way id="-65">
+    <nd ref="-138"/><nd ref="-139"/>
+    <tag k="ref" v="Q21"/>
+    <tag k="highway" v="residential"/>
+    <tag k="fixme:width" v="Measure width"/>
+  </way>
+  <node id="-140" lat="-0.007500" lon="0.048000"/>
+  <node id="-141" lat="-0.007500" lon="0.052000"/>
+  <way id="-66">
+    <nd ref="-140"/><nd ref="-141"/>
+    <tag k="ref" v="Q22"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <node id="-142" lat="-0.009000" lon="0.048000"/>
+  <node id="-143" lat="-0.009000" lon="0.052000"/>
+  <way id="-67">
+    <nd ref="-142"/><nd ref="-143"/>
+    <tag k="ref" v="Q23"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="unknown"/>
+    <tag k="surface" v="unknown"/>
+    <tag k="trail_visibility" v="unknown"/>
+  </way>
+  <node id="-144" lat="-0.010500" lon="0.048000"/>
+  <node id="-145" lat="-0.010500" lon="0.052000"/>
+  <way id="-68">
+    <nd ref="-144"/><nd ref="-145"/>
+    <tag k="ref" v="Q24"/>
+    <tag k="highway" v="path"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="dirt"/>
+    <tag k="trail_visibility" v="good"/>
+    <tag k="fixmefoo" v="Not a fixme key"/>
+  </way>
 </osm>

@@ -7,8 +7,9 @@
 3. Zoom to levels 18–20, inspect each group and select a way to read its `ref` and tags.
 4. Enable the optional width, visibility and smoothness text labels together. Enable the separate surface line to check its width as well. Keep the visibility and smoothness **line colours** off while checking MTB colours, since these settings intentionally replace the main casing colour.
 5. Try with JOSM Standard and Potlatch 2 separately, then toggle the uphill line and text independently.
+6. Enable **Mapping hints (QA) → Missing trail tags and way fixmes**. Check columns 7–9 below with each base style, then turn QA off: all purple/orange QA lines and survey/fixme labels should disappear.
 
-The geometry is artificial and arranged in six columns near 0° latitude/longitude. The file disables upload and download in JOSM. Do not copy its objects into a real mapping layer.
+The geometry is artificial and arranged in nine columns near 0° latitude/longitude. The file contains 68 ways and 145 nodes and disables upload and download in JOSM. Do not copy its objects into a real mapping layer.
 
 | Column / refs, top to bottom | What to check |
 | --- | --- |
@@ -24,7 +25,15 @@ The geometry is artificial and arranged in six columns near 0° latitude/longitu
 | `A06`–`A07`: explicit `bicycle=no` / `private` | Restricted dashes (`4, 4`), including when general access is permissive. |
 | `O01`–`O02`: restriction plus mud / vegetation | Red access line and separate blue / green obstacle line both remain. |
 | `L01`–`L02`: all label tags on a path / track | Six labels occupy separate bands on the same way at zoom 18–20. Dense neighbouring ways can still overlap. |
-| `N01`–`N09`: barrier / obstacle / no-exit / fixme nodes below the last column | Existing icons and captions remain visible. |
+| `N01`–`N09`: barrier / obstacle / no-exit / fixme nodes below column 6 | Existing icons and captions remain visible. |
+| `Q01`–`Q08`: path tag-presence combinations | In order: all three tags missing; surface + visibility missing; scale + visibility missing; visibility missing; scale + surface missing; surface missing; scale missing; complete. Purple hints name exactly the absent keys. `Q08` has no hint. |
+| `Q09`–`Q16`: the same combinations on tracks | Same results as the path column. `Q16` has no hint. |
+| `Q17`–`Q19`: complete trails with `fixme`, `fixme:surface` and uppercase `FIXME` | Orange FIXME marker only. Select the way to read the note. |
+| `Q20`: missing visibility + fixme + access restriction + mud | Purple survey hint, orange fixme hint, red access and blue mud indicators coexist. Enable all attribute labels to check spacing. |
+| `Q21`: residential way with `fixme:width` | Orange fixme hint without a missing-trail-tags hint. |
+| `Q22`–`Q24`: footway, existing unknown values, unrelated `fixmefoo` key | No QA hint. The missing-tag check applies only to paths/tracks and checks presence rather than validity; `fixmefoo` is not a fixme key. |
+
+The line hints start at zoom 15 and their labels at zoom 18. Missing optional information is a survey suggestion, not invalid OSM data. Long labels may not fit short ways, and nearby ways can still overlap.
 
 ## Automated regression check
 
@@ -37,5 +46,15 @@ java -Djava.awt.headless=true -cp /path/to/josm-tested.jar test/StyleTest.java
 For the installed macOS JOSM application, the jar is usually `/Applications/JOSM.app/Contents/app/josm-custom.jar`.
 
 The test loads the actual MapCSS with JOSM's parser and evaluates style properties for scale qualifiers, invalid scales, width boundaries and units, bicycle/access combinations, independent obstacle layers, standalone uphill labels, label spacing at zoom 18–21, and default/toggled settings. It also loads the sample using JOSM's OSM reader. It runs offline and does not read or save your JOSM preferences.
+
+QA checks cover all eight presence combinations on paths and tracks, complete and non-trail ways, ordinary/prefixed/uppercase fixmes, lookalike keys, zoom thresholds, independent layers, label spacing and the default-off setting.
+
+To repeat the property checks with a base style, supply the MTB style followed by a local base-style MapCSS file:
+
+```sh
+java -Djava.awt.headless=true -cp /path/to/josm-tested.jar test/StyleTest.java MTB-Trailmap-JOSM-map-style.mapcss /path/to/base-style.mapcss
+```
+
+The runner applies the base style first. Base styles can contribute their own general-access indicators; bicycle-specific overrides in this style leave those inherited indicators unchanged.
 
 These checks verify parsing and evaluated style properties. Use the visual check above to assess text placement on curved lines and interaction with other active styles.
