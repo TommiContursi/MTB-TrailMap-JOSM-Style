@@ -18,6 +18,7 @@ Accurate mapping is essential for creating reliable trail maps that bikers can u
 - **[Trail Width](#trail-width):** Visualize trail width to identify narrow single tracks or wider paths, ensuring bikers know what to expect and can plan accordingly.
 - **[Trail Visibility](#trail-visibility):** Assess trail visibility to highlight well-marked routes or paths that might be harder to follow, improving safety and navigation for all users.
 - **[Identify Access Restrictions and Obstacles](#identify-access-restrictions-and-obstacles):** Recognize paths with restricted access or potential obstacles like vegetation or mud, ensuring safer and more informed route planning.
+- **[Mapping Hints (QA)](#mapping-hints-qa):** Find missing trail information and way-level fixme notes with optional survey indicators.
 - **[Customizable Toggles](#customizable-toggles):** Control which visual overlays and text labels are active—like trail difficulty, uphill difficulty, surface type, or visibility—to avoid clutter. Useful for focusing on one set of trail data at a time while mapping.
 
 Instead of clicking on each line to view its tags, you can see all relevant information visually represented on the map. This ensures that your edits are accurate and consistent by providing real-time previews, allowing you to see how your changes will appear on dedicated MTB platforms. This eliminates the need to wait for updates from external services, which can take hours or even days.
@@ -28,7 +29,14 @@ For installation instructions, see the [Installation Guide](#installation).
 
 ---
 
-## Latest Changes (v1.2.3 – 2026-11-28)
+## Latest Changes (v1.3.0 – 2026-11-29)
+
+- New **Mapping hints (QA)** setting, off by default, highlights paths and tracks missing `mtb:scale`, `surface` or `trail_visibility`.
+- Compact `MTB?`, `Surf?` and `Vis?` labels identify missing difficulty, surface and visibility tags; orange indicators mark ways with `fixme` or `fixme:*` notes, including uppercase `FIXME`.
+- Independent QA lines and text leave difficulty, access and obstacle rendering intact. Line hints appear from zoom 15; labels from zoom 18.
+- Extend the synthetic JOSM sample with 24 QA cases, add a dense curved-trail example and check whole-label placement with JOSM's actual strategy and font metrics.
+
+### Previous update (v1.2.3 – 2026-11-28)
 
 - Recognize `mtb:scale` qualifiers such as `0+`, `1-` and `2+`, preserving the existing special colour for `0-`. Malformed values such as `10` remain unknown.
 - Include exactly `width=1.8` in the wide category on every line. Accept decimal metres with an optional `m` suffix and avoid duplicate units in width labels.
@@ -133,6 +141,22 @@ Indicators based on `access`, `bicycle`, and `obstacle` tags, helping users reco
 
 ![image](https://github.com/user-attachments/assets/2a385242-983e-43ae-b80c-10cc5d3dc60d)
 
+### Mapping Hints (QA)
+
+Enable **Mapping hints (QA) → Missing trail tags and way fixmes** in the style settings to find information worth surveying. This setting is **off by default**.
+
+| Indicator | Meaning |
+| --- | --- |
+| Light purple dashed outer line (`#9c27b0`) | A `highway=path` or `highway=track` is missing one or more of the three trail attributes below. |
+| `MTB?` | Missing `mtb:scale` (difficulty). |
+| `Surf?` | Missing `surface`. |
+| `Vis?` | Missing `trail_visibility`. |
+| Orange dashed outer line (`#c26700`) and `FIXME` label | A way has `fixme` or a `fixme:*` key (case insensitive). Select the way to read the note in its tags. This indicator also covers non-trail ways. |
+
+Indicators appear from zoom 15, with labels from zoom 18. A way can show both hints, and can still show its difficulty, access restrictions and obstacles. Each compact missing-tag label uses the normal position of that attribute, so it stays close to its way and does not share a band with a present value. The question mark means that the tag is absent, not that its existing value is uncertain. Nearby ways, tight curves and short segments can still make labels overlap or prevent a label from fitting; the line indicator remains available.
+
+These are **mapping hints, not validation errors**. The three trail tags are optional and may not all be appropriate for every way. QA checks their presence; it does not validate existing values or infer new ones. Turning the setting off removes all QA indicators. It never edits OSM data. See the [sample and checking instructions](test/README.md) for examples.
+
 ### Customizable Toggles
 
 Once the style is applied, you can enable or disable the visibility of various trail attributes such as MTB difficulty, uphill difficulty, surface, visibility, smoothness, and path width. Adjusting these settings can help you manage the visual clutter and focus on the most relevant data for your mapping tasks. Please take a look at the section below for detailed instructions on using the toggle options.
@@ -200,6 +224,9 @@ To access and modify these settings:
 - **Text label**  
   Adds the trail width (like `1.2 m`) as text on the trail.  
   _Default: OFF_
+
+#### Mapping Hints (QA)
+- **Missing trail tags and way fixmes:** Shows missing trail information and way-level fixme markers on independent lines and labels. _Default: OFF_
 
 
 > [!IMPORTANT]

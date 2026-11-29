@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="MTB Trailmap dense synthetic example" upload="never" download="never">
+  <!-- Artificial curves and shared junctions for QA label checks. Never upload. -->
+  <node id="-1" lat="0.0008084838" lon="-0.0010308168"/>
+  <node id="-2" lat="0.0008286959" lon="-0.0004446661"/>
+  <node id="-3" lat="0.0007276354" lon="0.0001414847"/>
+  <node id="-4" lat="0.0008893321" lon="0.0008691200"/>
+  <node id="-5" lat="0.0003031814" lon="-0.0008893321"/>
+  <node id="-6" lat="0.0003638177" lon="-0.0003436056"/>
+  <node id="-7" lat="0.0002425451" lon="0.0002425451"/>
+  <node id="-8" lat="0.0003436056" lon="0.0008489079"/>
+  <node id="-9" lat="-0.0001616968" lon="-0.0010510289"/>
+  <node id="-10" lat="-0.0002021209" lon="-0.0005053024"/>
+  <node id="-11" lat="-0.0001819088" lon="0.0002021209"/>
+  <node id="-12" lat="-0.0003031814" lon="0.0009297563"/>
+  <node id="-13" lat="-0.0007074233" lon="-0.0008893321"/>
+  <node id="-14" lat="-0.0006872112" lon="-0.0002425451"/>
+  <node id="-15" lat="-0.0007680596" lon="0.0002829693"/>
+  <node id="-16" lat="-0.0007074233" lon="0.0009095442"/>
+  <node id="-17" lat="0.0007569765" lon="-0.0008823288"/>
+  <node id="-18" lat="0.0008791901" lon="-0.0007398311"/>
+  <node id="-19" lat="0.0007872827" lon="-0.0005899500"/>
+  <node id="-20" lat="0.0007476597" lon="-0.0003077441"/>
+  <node id="-21" lat="0.0008379203" lon="-0.0001412882"/>
+  <node id="-22" lat="0.0007170477" lon="-0.0000112345"/>
+  <node id="-23" lat="0.0007128134" lon="0.0003356704"/>
+  <node id="-24" lat="0.0008676761" lon="0.0004921485"/>
+  <node id="-25" lat="0.0008133925" lon="0.0006951035"/>
+  <node id="-26" lat="0.0002620928" lon="-0.0007466508"/>
+  <node id="-27" lat="0.0003937650" lon="-0.0006231650"/>
+  <node id="-28" lat="0.0003124994" lon="-0.0004760195"/>
+  <node id="-29" lat="0.0002780794" lon="-0.0002085342"/>
+  <node id="-30" lat="0.0003625601" lon="-0.0000382450"/>
+  <node id="-31" lat="0.0002372360" lon="0.0000886363"/>
+  <node id="-32" lat="0.0002119864" lon="0.0004034398"/>
+  <node id="-33" lat="0.0003528866" lon="0.0005357580"/>
+  <node id="-34" lat="0.0002824537" lon="0.0007032984"/>
+  <node id="-35" lat="-0.0002282420" lon="-0.0009187779"/>
+  <node id="-36" lat="-0.0001214382" lon="-0.0007736863"/>
+  <node id="-37" lat="-0.0002282973" lon="-0.0006444216"/>
+  <node id="-38" lat="-0.0002536387" lon="-0.0003268302"/>
+  <node id="-39" lat="-0.0001314033" lon="-0.0001533225"/>
+  <node id="-40" lat="-0.0002233288" lon="0.0000263042"/>
+  <node id="-41" lat="-0.0002680508" lon="0.0003747258"/>
+  <node id="-42" lat="-0.0001827339" lon="0.0005759072"/>
+  <node id="-43" lat="-0.0003087500" lon="0.0007418664"/>
+  <node id="-44" lat="-0.0007589365" lon="-0.0007258677"/>
+  <node id="-45" lat="-0.0006367105" lon="-0.0005678326"/>
+  <node id="-46" lat="-0.0007286282" lon="-0.0004031055"/>
+  <node id="-47" lat="-0.0007633591" lon="-0.0001197720"/>
+  <node id="-48" lat="-0.0006677042" lon="0.0000294323"/>
+  <node id="-49" lat="-0.0007838062" lon="0.0001460586"/>
+  <node id="-50" lat="-0.0008092312" lon="0.0004450644"/>
+  <node id="-51" lat="-0.0006773871" lon="0.0005904160"/>
+  <node id="-52" lat="-0.0007587950" lon="0.0007564049"/>
+  <node id="-53" lat="0.0006668988" lon="-0.0010499435"/>
+  <node id="-54" lat="0.0005721819" lon="-0.0009016839"/>
+  <node id="-55" lat="0.0004196974" lon="-0.0009597376"/>
+  <node id="-56" lat="0.0007004541" lon="-0.0004747031"/>
+  <node id="-57" lat="0.0006091377" lon="-0.0003348835"/>
+  <node id="-58" lat="0.0004723087" lon="-0.0004044221"/>
+  <node id="-59" lat="0.0005948203" lon="0.0001113455"/>
+  <node id="-60" lat="0.0004974573" lon="0.0002513766"/>
+  <node id="-61" lat="0.0003563975" lon="0.0001816630"/>
+  <node id="-62" lat="0.0007549951" lon="0.0008075119"/>
+  <node id="-63" lat="0.0006142246" lon="0.0009196087"/>
+  <node id="-64" lat="0.0004813838" lon="0.0008176041"/>
+  <node id="-65" lat="0.0002055541" lon="-0.0009832090"/>
+  <node id="-66" lat="0.0000508221" lon="-0.0009129097"/>
+  <node id="-67" lat="-0.0000335251" lon="-0.0010449672"/>
+  <node id="-68" lat="0.0002378806" lon="-0.0004384461"/>
+  <node id="-69" lat="0.0000641903" lon="-0.0003661507"/>
+  <node id="-70" lat="-0.0000506414" lon="-0.0004998601"/>
+  <node id="-71" lat="0.0001417972" lon="0.0001761001"/>
+  <node id="-72" lat="0.0000245693" lon="0.0002826962"/>
+  <node id="-73" lat="-0.0000723460" lon="0.0001760091"/>
+  <node id="-74" lat="0.0001748892" lon="0.0008129632"/>
+  <node id="-75" lat="0.0000277331" lon="0.0009495002"/>
+  <node id="-76" lat="-0.0001459973" lon="0.0008734434"/>
+  <node id="-77" lat="-0.0003142060" lon="-0.0010648668"/>
+  <node id="-78" lat="-0.0004173340" lon="-0.0009120426"/>
+  <node id="-79" lat="-0.0005813273" lon="-0.0009646391"/>
+  <node id="-80" lat="-0.0003503482" lon="-0.0004893756"/>
+  <node id="-81" lat="-0.0004157860" lon="-0.0003206067"/>
+  <node id="-82" lat="-0.0005832667" lon="-0.0003402246"/>
+  <node id="-83" lat="-0.0003361794" lon="0.0001662700"/>
+  <node id="-84" lat="-0.0004666990" lon="0.0003026127"/>
+  <node id="-85" lat="-0.0006264930" lon="0.0002267167"/>
+  <node id="-86" lat="-0.0004014157" lon="0.0008681800"/>
+  <node id="-87" lat="-0.0005083304" lon="0.0009802109"/>
+  <node id="-88" lat="-0.0006045460" lon="0.0008782609"/>
+  <node id="-89" lat="0.0010308168" lon="-0.0012329377"/>
+  <node id="-90" lat="0.0010308168" lon="0.0012329377"/>
+  <node id="-91" lat="-0.0010308168" lon="0.0012329377"/>
+  <node id="-92" lat="-0.0010308168" lon="-0.0012329377"/>
+  <way id="-1">
+    <nd ref="-1"/>
+    <nd ref="-17"/>
+    <nd ref="-18"/>
+    <nd ref="-19"/>
+    <nd ref="-2"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D01"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-2">
+    <nd ref="-2"/>
+    <nd ref="-20"/>
+    <nd ref="-21"/>
+    <nd ref="-22"/>
+    <nd ref="-3"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D02"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-3">
+    <nd ref="-3"/>
+    <nd ref="-23"/>
+    <nd ref="-24"/>
+    <nd ref="-25"/>
+    <nd ref="-4"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D03"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-4">
+    <nd ref="-5"/>
+    <nd ref="-26"/>
+    <nd ref="-27"/>
+    <nd ref="-28"/>
+    <nd ref="-6"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D04"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-5">
+    <nd ref="-6"/>
+    <nd ref="-29"/>
+    <nd ref="-30"/>
+    <nd ref="-31"/>
+    <nd ref="-7"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D05"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-6">
+    <nd ref="-7"/>
+    <nd ref="-32"/>
+    <nd ref="-33"/>
+    <nd ref="-34"/>
+    <nd ref="-8"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D06"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-7">
+    <nd ref="-9"/>
+    <nd ref="-35"/>
+    <nd ref="-36"/>
+    <nd ref="-37"/>
+    <nd ref="-10"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D07"/>
+    <tag k="mtb:scale" v="2"/>
+  </way>
+  <way id="-8">
+    <nd ref="-10"/>
+    <nd ref="-38"/>
+    <nd ref="-39"/>
+    <nd ref="-40"/>
+    <nd ref="-11"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D08"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <way id="-9">
+    <nd ref="-11"/>
+    <nd ref="-41"/>
+    <nd ref="-42"/>
+    <nd ref="-43"/>
+    <nd ref="-12"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D09"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-10">
+    <nd ref="-13"/>
+    <nd ref="-44"/>
+    <nd ref="-45"/>
+    <nd ref="-46"/>
+    <nd ref="-14"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D10"/>
+    <tag k="surface" v="ground"/>
+    <tag k="bicycle" v="no"/>
+    <tag k="obstacle" v="mud"/>
+  </way>
+  <way id="-11">
+    <nd ref="-14"/>
+    <nd ref="-47"/>
+    <nd ref="-48"/>
+    <nd ref="-49"/>
+    <nd ref="-15"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D11"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-12">
+    <nd ref="-15"/>
+    <nd ref="-50"/>
+    <nd ref="-51"/>
+    <nd ref="-52"/>
+    <nd ref="-16"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D12"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-13">
+    <nd ref="-1"/>
+    <nd ref="-53"/>
+    <nd ref="-54"/>
+    <nd ref="-55"/>
+    <nd ref="-5"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D13"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-14">
+    <nd ref="-2"/>
+    <nd ref="-56"/>
+    <nd ref="-57"/>
+    <nd ref="-58"/>
+    <nd ref="-6"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D14"/>
+    <tag k="mtb:scale" v="2"/>
+  </way>
+  <way id="-15">
+    <nd ref="-3"/>
+    <nd ref="-59"/>
+    <nd ref="-60"/>
+    <nd ref="-61"/>
+    <nd ref="-7"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D15"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-16">
+    <nd ref="-4"/>
+    <nd ref="-62"/>
+    <nd ref="-63"/>
+    <nd ref="-64"/>
+    <nd ref="-8"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D16"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+    <tag k="trail_visibility" v="good"/>
+    <tag k="fixme:surface" v="Survey the surface"/>
+  </way>
+  <way id="-17">
+    <nd ref="-5"/>
+    <nd ref="-65"/>
+    <nd ref="-66"/>
+    <nd ref="-67"/>
+    <nd ref="-9"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D17"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-18">
+    <nd ref="-6"/>
+    <nd ref="-68"/>
+    <nd ref="-69"/>
+    <nd ref="-70"/>
+    <nd ref="-10"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D18"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-19">
+    <nd ref="-7"/>
+    <nd ref="-71"/>
+    <nd ref="-72"/>
+    <nd ref="-73"/>
+    <nd ref="-11"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D19"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-20">
+    <nd ref="-8"/>
+    <nd ref="-74"/>
+    <nd ref="-75"/>
+    <nd ref="-76"/>
+    <nd ref="-12"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D20"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-21">
+    <nd ref="-9"/>
+    <nd ref="-77"/>
+    <nd ref="-78"/>
+    <nd ref="-79"/>
+    <nd ref="-13"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D21"/>
+    <tag k="mtb:scale" v="2"/>
+  </way>
+  <way id="-22">
+    <nd ref="-10"/>
+    <nd ref="-80"/>
+    <nd ref="-81"/>
+    <nd ref="-82"/>
+    <nd ref="-14"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D22"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-23">
+    <nd ref="-11"/>
+    <nd ref="-83"/>
+    <nd ref="-84"/>
+    <nd ref="-85"/>
+    <nd ref="-15"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D23"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+  </way>
+  <way id="-24">
+    <nd ref="-12"/>
+    <nd ref="-86"/>
+    <nd ref="-87"/>
+    <nd ref="-88"/>
+    <nd ref="-16"/>
+    <tag k="highway" v="path"/>
+    <tag k="ref" v="D24"/>
+    <tag k="mtb:scale" v="2"/>
+    <tag k="surface" v="ground"/>
+    <tag k="trail_visibility" v="good"/>
+  </way>
+  <way id="-25">
+    <nd ref="-89"/>
+    <nd ref="-90"/>
+    <nd ref="-91"/>
+    <nd ref="-92"/>
+    <nd ref="-89"/>
+    <tag k="landuse" v="grass"/>
+  </way>
+</osm>
