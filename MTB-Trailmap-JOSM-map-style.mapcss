@@ -3,7 +3,7 @@ meta
     title: "MTB Trailmap (MTB Difficulty, uphill difficulty, path width, visibility and surface)";
     icon: "presets/sport/cycling.svg";
     description: "Easily visualize MTB trail difficulty, uphill difficulty, trail width, visibility, and surface type with color-coded indicators and Text labels. Inspired by Trailmap.fi, this style ensures your edits are accurately reflected, providing clear and detailed trail information for mountain biking. Includes toggle options allow you to choose which trail attributes are displayed on the map layer. Designed to work seamlessly with JOSM's default styles, such as JOSM Standard and Potlatch 2.";
-    version: "1.3.0_2026-11-28";
+    version: "1.3.0_2026-11-29";
     author: "Tommi Contursi";
     link: "https://github.com/TommiContursi/MTB-TrailMap-JOSM-Style";
     min-josm-version: 7110;
@@ -704,23 +704,19 @@ way[highway=~/track|path/][obstacle=mud]::obstacles {
 
 /* Optional survey hints: these tags are useful, not mandatory. */
 way[highway=~/^(path|track)$/][setting("mapping_qa_display")] {
-    _qa_missing: concat(
-        has_tag_key("mtb:scale") ? "" : "mtb:scale",
-        has_tag_key("surface") ? "" : (has_tag_key("mtb:scale") ? "surface" : ", surface"),
-        has_tag_key("trail_visibility") ? "" : (has_tag_key("mtb:scale") && has_tag_key("surface") ? "trail_visibility" : ", trail_visibility")
-    );
+    _qa_missing: eval(!has_tag_key("mtb:scale") || !has_tag_key("surface") || !has_tag_key("trail_visibility"));
 }
 way[/(?i)^fixme(:|$)/][setting("mapping_qa_display")] {
     _qa_fixme: true;
 }
 
 /* Separate underlays leave difficulty, access and obstacle lines intact. */
-way|z15-[is_prop_set("_qa_missing", "default")][prop("_qa_missing", "default") != ""]::qa_missing {
+way|z15-[is_prop_set("_qa_missing", "default")][prop("_qa_missing", "default") == true]::qa_missing {
     z-index: -20;
-    width: eval(prop("width", "default") + 20);
+    width: eval(prop("width", "default") + 14);
     color: #9c27b0;
-    opacity: 0.7;
-    dashes: 12, 8;
+    opacity: 0.5;
+    dashes: 8, 12;
 }
 way|z15-[is_prop_set("_qa_fixme", "default")]::qa_fixme {
     z-index: -15;
@@ -730,17 +726,30 @@ way|z15-[is_prop_set("_qa_fixme", "default")]::qa_fixme {
     dashes: 3, 9;
 }
 
-way|z18-[is_prop_set("_qa_missing", "default")][prop("_qa_missing", "default") != ""]::qa_missing_text {
-    text: concat("Survey: ", prop("_qa_missing", "default"));
+/* Short hints occupy the missing attribute's normal band, close to the way. */
+way|z18-[is_prop_set("_qa_missing", "default")][!mtb:scale]::qa_mtb_text {
+    text: eval("MTB?");
     text-color: #6a1b9a;
-    text-offset: -50;
+    text-offset: 0;
+}
+way|z18-[is_prop_set("_qa_missing", "default")][!surface]::qa_surface_text {
+    text: eval("Surf?");
+    text-color: #6a1b9a;
+    text-offset: -12;
+}
+way|z18-[is_prop_set("_qa_missing", "default")][!trail_visibility]::qa_visibility_text {
+    text: eval("Vis?");
+    text-color: #6a1b9a;
+    text-offset: 26;
 }
 way|z18-[is_prop_set("_qa_fixme", "default")]::qa_fixme_text {
     text: eval("FIXME");
     text-color: #8a4800;
     text-offset: -66;
 }
-way|z18-[is_prop_set("_qa_missing", "default")][prop("_qa_missing", "default") != ""]::qa_missing_text,
+way|z18-[is_prop_set("_qa_missing", "default")][!mtb:scale]::qa_mtb_text,
+way|z18-[is_prop_set("_qa_missing", "default")][!surface]::qa_surface_text,
+way|z18-[is_prop_set("_qa_missing", "default")][!trail_visibility]::qa_visibility_text,
 way|z18-[is_prop_set("_qa_fixme", "default")]::qa_fixme_text {
     font-family: Arial;
     font-size: 10;
@@ -750,17 +759,31 @@ way|z18-[is_prop_set("_qa_fixme", "default")]::qa_fixme_text {
     text-halo-radius: 1;
     z-index: 4;
 }
-way|z19-[is_prop_set("_qa_missing", "default")][prop("_qa_missing", "default") != ""]::qa_missing_text {
+way|z19-[is_prop_set("_qa_missing", "default")][!mtb:scale]::qa_mtb_text,
+way|z19-[is_prop_set("_qa_missing", "default")][!surface]::qa_surface_text,
+way|z19-[is_prop_set("_qa_missing", "default")][!trail_visibility]::qa_visibility_text {
     font-size: 11;
-    text-offset: -55;
+}
+way|z19-[is_prop_set("_qa_missing", "default")][!surface]::qa_surface_text {
+    text-offset: -15;
+}
+way|z19-[is_prop_set("_qa_missing", "default")][!trail_visibility]::qa_visibility_text {
+    text-offset: 32;
 }
 way|z19-[is_prop_set("_qa_fixme", "default")]::qa_fixme_text {
     font-size: 11;
     text-offset: -72;
 }
-way|z20-[is_prop_set("_qa_missing", "default")][prop("_qa_missing", "default") != ""]::qa_missing_text {
+way|z20-[is_prop_set("_qa_missing", "default")][!mtb:scale]::qa_mtb_text,
+way|z20-[is_prop_set("_qa_missing", "default")][!surface]::qa_surface_text,
+way|z20-[is_prop_set("_qa_missing", "default")][!trail_visibility]::qa_visibility_text {
     font-size: 13;
-    text-offset: -60;
+}
+way|z20-[is_prop_set("_qa_missing", "default")][!surface]::qa_surface_text {
+    text-offset: -17;
+}
+way|z20-[is_prop_set("_qa_missing", "default")][!trail_visibility]::qa_visibility_text {
+    text-offset: 36;
 }
 way|z20-[is_prop_set("_qa_fixme", "default")]::qa_fixme_text {
     font-size: 13;

@@ -7,7 +7,7 @@
 3. Zoom to levels 18–20, inspect each group and select a way to read its `ref` and tags.
 4. Enable the optional width, visibility and smoothness text labels together. Enable the separate surface line to check its width as well. Keep the visibility and smoothness **line colours** off while checking MTB colours, since these settings intentionally replace the main casing colour.
 5. Try with JOSM Standard and Potlatch 2 separately, then toggle the uphill line and text independently.
-6. Enable **Mapping hints (QA) → Missing trail tags and way fixmes**. Check columns 7–9 below with each base style, then turn QA off: all purple/orange QA lines and survey/fixme labels should disappear.
+6. Enable **Mapping hints (QA) → Missing trail tags and way fixmes**. Check columns 7–9 below with each base style, then turn QA off: all purple/orange QA lines and missing-tag/fixme labels should disappear.
 
 The geometry is artificial and arranged in nine columns near 0° latitude/longitude. The file contains 68 ways and 145 nodes and disables upload and download in JOSM. Do not copy its objects into a real mapping layer.
 
@@ -26,14 +26,22 @@ The geometry is artificial and arranged in nine columns near 0° latitude/longit
 | `O01`–`O02`: restriction plus mud / vegetation | Red access line and separate blue / green obstacle line both remain. |
 | `L01`–`L02`: all label tags on a path / track | Six labels occupy separate bands on the same way at zoom 18–20. Dense neighbouring ways can still overlap. |
 | `N01`–`N09`: barrier / obstacle / no-exit / fixme nodes below column 6 | Existing icons and captions remain visible. |
-| `Q01`–`Q08`: path tag-presence combinations | In order: all three tags missing; surface + visibility missing; scale + visibility missing; visibility missing; scale + surface missing; surface missing; scale missing; complete. Purple hints name exactly the absent keys. `Q08` has no hint. |
+| `Q01`–`Q08`: path tag-presence combinations | In order: all three tags missing; surface + visibility missing; scale + visibility missing; visibility missing; scale + surface missing; surface missing; scale missing; complete. The corresponding `MTB?`, `Surf?` and `Vis?` hints identify the absent attributes. `Q08` has no hint. |
 | `Q09`–`Q16`: the same combinations on tracks | Same results as the path column. `Q16` has no hint. |
 | `Q17`–`Q19`: complete trails with `fixme`, `fixme:surface` and uppercase `FIXME` | Orange FIXME marker only. Select the way to read the note. |
-| `Q20`: missing visibility + fixme + access restriction + mud | Purple survey hint, orange fixme hint, red access and blue mud indicators coexist. Enable all attribute labels to check spacing. |
+| `Q20`: missing visibility + fixme + access restriction + mud | A `Vis?` hint, purple underlay, orange fixme hint, red access and blue mud indicators coexist. Enable all attribute labels to check spacing. |
 | `Q21`: residential way with `fixme:width` | Orange fixme hint without a missing-trail-tags hint. |
 | `Q22`–`Q24`: footway, existing unknown values, unrelated `fixmefoo` key | No QA hint. The missing-tag check applies only to paths/tracks and checks presence rather than validity; `fixmefoo` is not a fixme key. |
 
-The line hints start at zoom 15 and their labels at zoom 18. Missing optional information is a survey suggestion, not invalid OSM data. Long labels may not fit short ways, and nearby ways can still overlap.
+The line hints start at zoom 15 and their labels at zoom 18. Missing optional information is a survey suggestion, not invalid OSM data. Compact missing-tag labels occupy their normal attribute positions. Very short ways and nearby ways can still cause placement problems.
+
+## Dense curved-trail example
+
+Open `test/dense_trails.osm` separately and enable QA with JOSM Standard or Potlatch 2. It contains 24 short, curved paths with shared junctions and a grass background (25 ways, 92 nodes total). Both upload and download are blocked.
+
+Inspect the result around zoom 18–20. `Vis?` identifies missing visibility; `Surf?` identifies a missing surface; `MTB?` identifies missing difficulty. Each label sits in that attribute's usual band, close to the way. Check the complete paths, combined missing attributes and the access/mud example too.
+
+The regression runner uses JOSM's actual text-placement strategy and font metrics to check that each compact hint fits as a whole label at zoom 19 on these curves, avoiding the glyph-by-glyph fallback that scatters a long offset label around bends.
 
 ## Automated regression check
 

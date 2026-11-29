@@ -29,12 +29,12 @@ For installation instructions, see the [Installation Guide](#installation).
 
 ---
 
-## Latest Changes (v1.3.0 – 2026-11-28)
+## Latest Changes (v1.3.0 – 2026-11-29)
 
 - New **Mapping hints (QA)** setting, off by default, highlights paths and tracks missing `mtb:scale`, `surface` or `trail_visibility`.
-- Purple dashed survey indicators name the missing tags; orange indicators mark ways with `fixme` or `fixme:*` notes, including uppercase `FIXME`.
+- Compact `MTB?`, `Surf?` and `Vis?` labels identify missing difficulty, surface and visibility tags; orange indicators mark ways with `fixme` or `fixme:*` notes, including uppercase `FIXME`.
 - Independent QA lines and text leave difficulty, access and obstacle rendering intact. Line hints appear from zoom 15; labels from zoom 18.
-- Extend the synthetic JOSM sample with 24 QA cases and the regression runner with optional base-style checks.
+- Extend the synthetic JOSM sample with 24 QA cases, add a dense curved-trail example and check whole-label placement with JOSM's actual strategy and font metrics.
 
 ### Previous update (v1.2.3 – 2026-11-28)
 
@@ -147,10 +147,13 @@ Enable **Mapping hints (QA) → Missing trail tags and way fixmes** in the style
 
 | Indicator | Meaning |
 | --- | --- |
-| Purple dashed outer line (`#9c27b0`) and `Survey: …` label | A `highway=path` or `highway=track` is missing one or more of `mtb:scale`, `surface` and `trail_visibility`. The label lists the absent keys. |
+| Light purple dashed outer line (`#9c27b0`) | A `highway=path` or `highway=track` is missing one or more of the three trail attributes below. |
+| `MTB?` | Missing `mtb:scale` (difficulty). |
+| `Surf?` | Missing `surface`. |
+| `Vis?` | Missing `trail_visibility`. |
 | Orange dashed outer line (`#c26700`) and `FIXME` label | A way has `fixme` or a `fixme:*` key (case insensitive). Select the way to read the note in its tags. This indicator also covers non-trail ways. |
 
-Indicators appear from zoom 15, with labels from zoom 18. A way can show both hints, and can still show its difficulty, access restrictions and obstacles. QA labels use separate bands below the ordinary attribute labels. Nearby ways, tight curves and short segments can still make labels overlap or prevent JOSM from placing a long label; the line indicator remains available.
+Indicators appear from zoom 15, with labels from zoom 18. A way can show both hints, and can still show its difficulty, access restrictions and obstacles. Each compact missing-tag label uses the normal position of that attribute, so it stays close to its way and does not share a band with a present value. The question mark means that the tag is absent, not that its existing value is uncertain. Nearby ways, tight curves and short segments can still make labels overlap or prevent a label from fitting; the line indicator remains available.
 
 These are **mapping hints, not validation errors**. The three trail tags are optional and may not all be appropriate for every way. QA checks their presence; it does not validate existing values or infer new ones. Turning the setting off removes all QA indicators. It never edits OSM data. See the [sample and checking instructions](test/README.md) for examples.
 
